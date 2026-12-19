@@ -1,0 +1,6 @@
+[
+  {"inspection_id":"QC003","production_order_id":"PO00001","vin":"SYNTHCAR000000001","inspection_ts":"2026-10-03T20:00:00+05:30","outcome":"REWORK_PASS","defect_count":0,"defect_codes":[],"rework_hours":0},
+  {"inspection_id":"QC002","production_order_id":"PO00001","vin":"SYNTHCAR000000001","inspection_ts":"2026-10-03T18:00:00+05:30","outcome":"FAIL","defect_count":1,"defect_codes":["Paint"],"rework_hours":0.5},
+  {"inspection_id":"QC001","production_order_id":"PO00001","vin":"SYNTHCAR000000001","inspection_ts":"2026-10-03T17:00:00+05:30","outcome":"FAIL","defect_count":2,"defect_codes":["paint","door-fit"],"rework_hours":1.5},
+  {"inspection_id":"QC004","production_order_id":"PO00002","vin":"SYNTHCAR000000002","inspection_ts":"2026-10-04T17:00:00+05:30","outcome":"PASS","defect_count":0,"defect_codes":[],"rework_hours":0}
+]

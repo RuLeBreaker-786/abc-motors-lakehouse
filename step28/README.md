@@ -1,0 +1,9 @@
+# Step 28 | Optional inspection events
+
+The included JSON is a synthetic exercise. Keep it separate from the original CSV-only loads. demo.py uses a temporary input copy. The original Day 3 still has only four known first-pass results. The offline demo uses the candidate cloud core until files are installed.
+
+The optional file quality_inspections.json is a nonempty JSON array in a batch folder. Include its digest in that batch manifest. Use a unique inspection_id, matching production_order_id and vin, timezone-aware ISO inspection_ts, outcome (PASS, FAIL or REWORK_PASS), nonnegative integer defect_count, optional defect_codes list and nonnegative numeric rework_hours. The example assumes incremental event counts and hours. Do not feed cumulative counts. Duplicate IDs or invalid rows block the batch and go to the rejection report.
+
+Silver preserves one event per inspection ID. Gold groups by order and VIN. Earliest timestamp wins, breaking ties by ID. A first pass requires PASS, no defects and no rework on that inspection. Primary code is the most frequent supplied code, alphabetical on ties. Positive defects without codes are UNKNOWN. Inspected zero defects are NONE. Missing quality remains unknown. Where detailed events exist, their history takes precedence over CSV summaries to avoid double counting. Only use detailed history when complete. Detailed catalog descriptions and severity are unavailable.
+
+For the three original loads the processor accepts the same CSV manifests as before. There is no fourth batch or master-only run yet. Never modify an already committed manifest. Installing locally backs up the Step 27 source and processor ZIP inside step28/backup. Do not commit backups. To restore before deployment run install.py restore. After deployment a rollback also requires a reviewed Terraform update. The older saved Terraform plan is obsolete after installing this package.

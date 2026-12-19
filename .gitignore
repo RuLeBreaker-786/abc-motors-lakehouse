@@ -1,0 +1,11 @@
+.venv/
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars*
+*.zip
+.env*
+__pycache__/
+evidence/
+lake/
+abc-cloud/build/
